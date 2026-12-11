@@ -7,5 +7,5 @@
   "buildTag": "latest",
   "input": "./input_schema.json",
   "storages": { "dataset": "./dataset_schema.json" },
-  "dockerfile": "./Dockerfile"
+  "dockerfile": "../Dockerfile"
 }
