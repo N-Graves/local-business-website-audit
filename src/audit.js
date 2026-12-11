@@ -51,12 +51,14 @@ export function analyse({ html, status, ms, finalUrl, headers = {}, now = new Da
     pick(html, /<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i) ||
       pick(html, /<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["']/i)
   );
-  const h1s = [...html.matchAll(/<h1[\s>]/gi)].length;
+  const noComments = html.replace(/<!--[\s\S]*?-->/g, "");
+  const h1s = [...noComments.matchAll(/<h1[\s>]/gi)].length;
   const year = now.getUTCFullYear();
   const years = [...html.matchAll(/(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/gi)].map((m) => +m[1]).filter((y) => y > 1990 && y <= year + 1);
   const copyright = years.length ? Math.max(...years) : null;
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const noAlt = imgs.filter((t) => !/\balt=["'][^"']+["']/i.test(t)).length;
+  const imgs = [...noComments.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  // alt="" is valid: it marks a decorative image. Only a missing alt fails.
+  const noAlt = imgs.filter((t) => !/\balt\s*=/i.test(t)).length;
   const schemaTypes = [...html.matchAll(/"@type"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
   const gen = pick(html, /<meta[^>]+name=["']generator["'][^>]*content=["']([^"']*)["']/i);
   const cms = (CMS.find(([, re]) => re.test(html) || re.test(gen) || re.test(JSON.stringify(headers))) || [])[0] || (gen || null);
