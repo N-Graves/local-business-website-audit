@@ -1,0 +1,29 @@
+{
+  "title": "Local Business Website Audit",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Websites",
+      "type": "array",
+      "description": "Homepages to audit, one per line. Bare domains are fine (example-plumbing.co.uk). Duplicates are removed.",
+      "editor": "stringList",
+      "prefill": ["https://nasdigital.co.uk"]
+    },
+    "minOpportunityScore": {
+      "title": "Only keep sites scoring at least",
+      "type": "integer",
+      "description": "Opportunity score 0-100 (higher = more to fix). Sites below it are dropped and not charged.",
+      "minimum": 0, "maximum": 100, "default": 0
+    },
+    "maxConcurrency": {
+      "title": "Sites at once", "type": "integer", "minimum": 1, "maximum": 50, "default": 10,
+      "description": "How many homepages to fetch in parallel."
+    },
+    "timeoutSecs": {
+      "title": "Timeout per site (seconds)", "type": "integer", "minimum": 5, "maximum": 60, "default": 15,
+      "description": "Sites slower than this are reported as timed out and not charged."
+    }
+  },
+  "required": ["urls"]
+}

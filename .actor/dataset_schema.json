@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Leads",
+      "transformation": { "fields": ["url", "opportunityScore", "healthScore", "cms", "topIssues", "pitch", "phones", "emails", "copyrightYear", "responseMs", "error"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "Website", "format": "link" },
+          "opportunityScore": { "label": "Opportunity", "format": "number" },
+          "healthScore": { "label": "Health", "format": "number" },
+          "cms": { "label": "Built with" },
+          "topIssues": { "label": "Top issues", "format": "array" },
+          "pitch": { "label": "Opener" },
+          "phones": { "label": "Phones", "format": "array" },
+          "emails": { "label": "Emails", "format": "array" },
+          "copyrightYear": { "label": "Footer year", "format": "number" },
+          "responseMs": { "label": "Response (ms)", "format": "number" },
+          "error": { "label": "Error" }
+        }
+      }
+    }
+  }
+}

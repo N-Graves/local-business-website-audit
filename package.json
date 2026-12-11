@@ -1,0 +1,11 @@
+{
+  "name": "local-business-website-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify Actor: bulk audit of small-business homepages with an outreach opportunity score.",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "apify": "^3.4.0" },
+  "engines": { "node": ">=22" }
+}

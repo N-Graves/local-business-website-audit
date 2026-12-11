@@ -1,0 +1,7 @@
+{
+  "site-audited": {
+    "eventTitle": "Website audited",
+    "eventDescription": "Charged once per homepage that loaded and was scored. Failed loads, invalid addresses and sites below your opportunity filter are free.",
+    "eventPriceUsd": 0.004
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "local-business-website-audit",
+  "title": "Local Business Website Audit & Lead Scorer",
+  "description": "Audit small-business homepages in bulk: HTTPS, mobile, speed, tap-to-call, enquiry form, schema, stale copyright and more. Each site gets a health score, an opportunity score for outreach, its CMS, contact details and a one-line factual opener.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "dockerfile": "./Dockerfile"
+}
