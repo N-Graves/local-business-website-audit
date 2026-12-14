@@ -6,6 +6,19 @@
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",
-  "storages": { "dataset": "./dataset_schema.json" },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Website audit results",
+    "properties": {
+      "results": {
+        "type": "string",
+        "title": "Audit results",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  },
   "dockerfile": "../Dockerfile"
 }
